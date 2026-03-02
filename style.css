@@ -1,0 +1,633 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+:root {
+    --verde-salvia: #94AC9C;
+    --terracota: #BD7E78;
+    --fundo-creme: #EFEBE9;
+    --escuro: #05070a;
+    --claro: #e2e8f0;
+    --vidro: rgba(255, 255, 255, 0.1);
+    --vidronavegacao: rgba(239, 235, 233, 0.5);
+}
+
+body {
+    font-family: 'Playfair Display', serif;
+    background-color: var(--fundo-creme);
+    color: var(--escuro);
+    background-image: 
+        linear-gradient(rgba(253, 252, 245, 0.5), rgba(253, 252, 245, 0.5)),
+        url('img/fundo.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.navegacao {
+    position: fixed;
+    top: 0;
+    background: var(--vidronavegacao);
+    width: 100%;
+    z-index: 100;
+    padding: 1.5rem;
+}
+
+.menu {
+    display: flex;
+    justify-content: right;
+    align-items: center;
+    list-style: none;
+    gap: 2rem;
+}
+
+.menu-link {
+    text-decoration: none;
+    color: var(--escuro);
+    font-weight: 500;
+    position: relative;
+    padding: 0.5rem 0;
+}
+
+.menu-link::after {
+    content: '';
+    height: 2px;
+    width: 0;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(90deg, var(--terracota), var(--fundo-creme));
+    transition: width 0.5s ease;
+}
+
+.menu-link:hover::after {
+    width: 100%;
+}
+
+/*SUBMENU SERVIÇOS*/
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.submenu {
+    position: absolute;
+    top: 200%;
+    right: 50%;
+    transform: translateX(50%) translateY(10px);
+    background: var(--vidro);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    list-style: none;
+    padding: 10px 0;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.4s ease;
+    min-width: 220px;
+    z-index: 1000;
+}
+
+.dropdown:hover .submenu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(50%) translateY(0);
+    /* Mantém o X em 50% e zera o Y */
+}
+
+.submenu li a {
+    display: block;
+    padding: 12px 15px;
+    color: var(--escuro);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+    text-align: center;
+    position: relative;
+    /* ESSENCIAL para a linha saber onde se posicionar */
+    width: fit-content;
+    /* Faz a linha ter o tamanho do texto */
+    margin: 0 auto;
+    /* Centraliza o link (e a linha) na caixa */
+}
+
+/* Criando a linha para cada opção do submenu */
+.submenu li a::after {
+    content: '';
+    height: 2px;
+    width: 0;
+    position: absolute;
+    bottom: 5px;
+    /* Distância da linha em relação ao texto */
+    left: 50%;
+    /* Começa no meio */
+    transform: translateX(-50%);
+    /* Garante que ela cresça centralizada */
+    background: linear-gradient(90deg, var(--terracota), var(--fundo-creme));
+    transition: width 0.5s ease;
+}
+
+/* Efeito de hover: a linha cresce ao passar o mouse */
+.submenu li a:hover::after {
+    width: 80%;
+    /* Tamanho da linha em relação ao texto (pode usar 100%) */
+}
+
+/* Ajuste opcional: cor do texto no hover */
+.submenu li a:hover {
+    color: var(--terracota);
+    background: transparent;
+    /* Remove o fundo cinza se quiser destacar só a linha */
+}
+
+.cabecalho {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    flex-wrap: wrap;
+}
+
+.foto-principal {
+    width: 500px;
+    height: 500px;
+    margin-left: 50px;
+    margin-top: 100px;
+    flex-wrap: wrap;
+}
+
+.foto-logo {
+    width: 250px;
+    height: 250px;
+    display: block;
+    margin: 30px auto -20px;
+    transform: translateX(20px);
+    flex-wrap: wrap;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    color: rgb(189, 126, 120);
+    font-weight: bold;
+    margin-left: 50px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.cabecalho-sub-titulo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--terracota);
+    font-weight: bold;
+    margin: -10px auto 40px;
+    margin-left: 40px;
+    text-align: center;
+    display: block;
+    flex-wrap: wrap;
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--escuro);
+    font-weight: bold;
+    margin-left: 75px;
+    /* Margem para desktop */
+    margin-top: 10px;
+    margin-bottom: 20px;
+    /* Ajustei para não ficar encavalo */
+    text-align: left;
+    line-height: 1.2;
+    /* Melhora o espaçamento entre as linhas */
+}
+
+.quebra-linha {
+    display: block;
+    /* Força o texto do span a ir para a linha de baixo */
+    font-family: 'Playfair Display', serif;
+}
+
+.agendar {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: var(--verde-salvia);
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    transition: 0.3s;
+    margin-top: -30px;
+    margin-bottom: -20px;
+    margin-left: 400px;
+    flex-wrap: wrap;
+}
+
+.agendar:hover {
+    background-color: var(--verde-salvia);
+}
+
+section {
+    padding: 6rem 2rem
+}
+
+h3 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 70px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+    font-size: 3rem;
+    color: var(--escuro);
+    text-align: center;
+}
+
+.caixa {
+    max-width: 800px;
+    margin: 0 auto;
+    border-radius: 16px;
+    border: 5px solid var(--vidro);
+    backdrop-filter: blur(20px);
+    background: rgba(189, 126, 120, 0.3);
+}
+
+.sobre-paragrafo {
+    text-align: center;
+    font-size: 1rem;
+}
+
+/* O CONTAINER PAI: Ele controla o alinhamento */
+.servicos-caixa {
+    display: flex;
+    /* Ativa o modo lado a lado */
+    justify-content: center;
+    /* Centraliza o grupo todo no meio da tela */
+    align-items: flex-start;
+    /* Mantém o topo dos cards alinhados */
+    gap: 20px;
+    /* O espaçamento exato que você pediu entre as fotos */
+    flex-wrap: wrap;
+    /* Se a tela for pequena, eles descem para a próxima linha */
+    width: 100%;
+    /* Garante que use a largura total disponível */
+    padding: 40px 0;
+    /* Espaço em cima e embaixo da seção */
+}
+
+/* O CARD: Definindo o tamanho fixo de 300px */
+.servicos-card {
+    width: 300px;
+    /* Define a largura fixa de 300px */
+    flex: 0 0 300px;
+    /* Impede que o flexbox estique ou encolha o card */
+    border-radius: 16px;
+    border: 1px solid var(--vidro);
+    backdrop-filter: blur(20px);
+    box-shadow: 5px 15px 25px rgba(189, 126, 120, 0.5);
+    transition: transform 0.3s;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.1);
+    /* Exemplo para o efeito de vidro aparecer */
+    overflow: hidden;
+    /* Garante que nada saia das bordas arredondadas */
+    padding: 10px 10px 7px 10px;
+}
+
+/* A IMAGEM: Ajustando para preencher os 300px */
+.servicos-card img {
+    width: 100%;
+    height: 250px;
+    /* Altura fixa para manter o padrão visual */
+    cursor: pointer;
+    border-radius: 16px 16px 0 0;
+    /* Arredonda só o topo acompanhando o card */
+    transition: transform 0.3s ease;
+    object-fit: cover;
+    /* Corta a imagem para caber sem achatar */
+    border-radius: 12px;
+}
+
+.servicos-card img:hover {
+    transform: scale(1.05);
+}
+
+.conteudo-extra p {
+    font-family: 'Playfair Display', serif;
+    color: var(--escuro);
+    font-size: 1rem;
+    /* Tamanho da fonte */
+    line-height: 1.5;
+    /* Espaçamento entre linhas (melhora a leitura) */
+    margin-bottom: 5px;
+    /* Espaço entre o texto e o botão 'Ler mais' */
+    text-align: center;
+    /* Centraliza o texto */
+}
+
+/* O CONTEÚDO EXTRA: Efeito de "descer" */
+.conteudo-extra {
+    font-family: 'Playfair Display', serif;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease-out, opacity 0.3s ease;
+    opacity: 0;
+    padding: 0 15px;
+    /* Espaço nas laterais do texto */
+}
+
+.conteudo-extra.aberto {
+    font-family: 'Playfair Display', serif;
+    max-height: 300px;
+    /* Aumentado para caber o parágrafo e o botão */
+    opacity: 1;
+    padding-bottom: 20px;
+    /* Espaço no final após abrir */
+}
+
+.servicos-ler-mais {
+    font-family: 'Playfair Display', serif;
+    display: inline-block;
+    margin-top: 10px;
+    color: var(--terracota);
+    text-decoration: none;
+    font-weight: bold;
+    border: 1px solid var(--terracota);
+    padding: 5px 15px;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+.servicos-ler-mais:hover {
+    background: var(--terracota);
+    color: var(--fundo-creme);
+}
+
+.contato-caixa {
+    display: flex;
+    flex-direction: row;
+    /* Garante que fiquem lado a lado */
+    justify-content: center;
+    /* Alinha tudo à esquerda */
+    align-items: center;
+    /* Alinha verticalmente ícones e textos */
+    margin-left: -15px;
+    /* O recuo lateral que você pediu */
+    gap: 40px;
+    /* Espaço entre o grupo Instagram e WhatsApp */
+    flex-wrap: wrap;
+    /* Permite quebra de linha se a tela for pequena */
+}
+
+.contato-link {
+    display: flex;
+    align-items: center;
+    /* Alinha o ícone com o texto ao lado */
+    text-decoration: none;
+    /* Remove o sublinhado do link */
+    gap: 10px;
+    /* Espaço entre a imagem e o texto */
+}
+
+.icone-instagram,
+.icone-whatsapp {
+    width: 50px !important;
+    height: 50px !important;
+    object-fit: contain;
+    /* Não deixa a imagem distorcer */
+}
+
+.contato-instagram,
+.contato-whatsapp {
+    font-family: 'Playfair Display', serif;
+    color: var(--escuro);
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.sub-pagina-pele {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem;
+    margin-top: 80px;
+}
+
+.foto {
+    width: 500px;
+    /* Largura fixa em telas grandes */
+    max-width: 100%;
+    /* Em celulares, ela diminui para não vazar da tela */
+    height: auto;
+    /* Mantém a proporção da foto sem achatar */
+    border-radius: 15px;
+    /* Bordas arredondadas */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    /* Sombra leve para dar profundidade */
+    border: 1px solid var(--fundo-creme);
+    /* Moldura fina com sua cor tema */
+    object-fit: cover;
+    /* Garante que a foto preencha o espaço sem distorcer */
+    margin-top: -10px;
+}
+
+.li-benificio {
+    list-style-type: disc;
+    /* Garante que o ponto apareça */
+    list-style-position: inside;
+    /* Faz o ponto entrar no alinhamento centralizado */
+    text-align: center;
+    /* Centraliza o texto e o ponto junto */
+    margin-bottom: 10px;
+    /* Espaço entre os itens */
+    color: var(--escuro);
+    /* Sua variável de cor */
+    font-family: 'Playfair Display', serif;
+}
+
+h4 {
+    font-size: 1.5rem;
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 20px;
+    margin-top: 20px;
+    text-align: center;
+    flex-direction: column;
+}
+
+p {
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    flex-direction: column;
+}
+
+.fonte {
+    font-size: 1.5rem;
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    flex-direction: column;
+}
+
+.peeling-vantagens {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    width: 800px;
+    border-radius: 16px;
+}
+
+/* CELULAR */
+
+@media (max-width: 768px) {
+    .cabecalho {
+        flex-direction: column;
+        padding: 10px;
+        overflow: hidden;
+        /* Garante que nada escape da caixa */
+    }
+
+    body {
+        font-family: 'Playfair Display', serif;
+        background-color: var(--fundo-creme);
+        color: var(--escuro);
+        background-image: none !important;
+    }
+
+    body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        background-image: 
+            linear-gradient(rgba(253, 252, 245, 0.5), rgba(253, 252, 245, 0.5)),
+            url('img/fundo-mobile.png');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    .foto-principal {
+        width: 90%;
+        /* Em vez de 500px fixos */
+        max-width: 320px;
+        height: auto;
+        margin: 70px auto;
+        /* Centraliza e remove o margin-left de 50px */
+    }
+
+    h1 {
+        font-size: 2.2rem;
+        /* Diminuído para não quebrar feio */
+        margin-left: 0 !important;
+        /* FORÇA a remoção dos 50px */
+        margin-right: 0;
+        text-align: center;
+        width: 100%;
+    }
+
+    .cabecalho-sub-titulo {
+        margin: 10px 0 30px 0;
+        /* Remove o margin-left de 40px */
+        text-align: center;
+        width: 100%;
+    }
+
+    h2 {
+        font-size: 1.6rem;
+        margin-left: 0 !important;
+        /* Remove os 75px do desktop */
+        text-align: center;
+        padding: 0 15px;
+    }
+
+    .caixa {
+        width: 95%;
+        /* Aproveita melhor o espaço em telas bem pequenas */
+        padding: 15px;
+        /* Diminui o respiro interno */
+        border-width: 3px;
+        /* Deixa a borda um pouco mais fina para não poluir */
+    }
+
+    .agendar {
+        margin: 20px auto !important;
+        /* Centraliza e mata os 400px de margem */
+        display: table;
+        /* Garante que o botão centralize com 'auto' */
+        position: static;
+        width: fit-content;
+    }
+
+    .foto-logo {
+        transform: translateX(0);
+        width: 180px;
+        height: auto;
+        margin: 20px auto;
+    }
+
+    h3,
+    .contato-caixa {
+        text-align: center;
+        font-size: 1.8rem;
+        padding-left: 0;
+        /* Remove o recuo de 200px no celular */
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .servicos-caixa {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+    }
+
+    .servicos-card {
+        width: 100%;
+        /* Mantém a largura fixa */
+        flex: auto;
+        padding: 10px 10px 7px 10px;
+    }
+
+    .servicos-card img {
+        height: 300px;
+        /* TORNA A IMAGEM TOTALMENTE QUADRADA (300x300) */
+        width: 300px;
+    }
+
+    .sobre-caixa {
+        width: 95%;
+        padding: 20px;
+        margin: 0 auto;
+    }
+
+    .contato-link {
+        justify-content: center;
+    }
+
+    .peeling-vantagens {
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+        width: 95%;
+        object-fit: contain;
+    }
+}
